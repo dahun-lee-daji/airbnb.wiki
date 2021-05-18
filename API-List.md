@@ -33,10 +33,11 @@ struct NearDestination {
 검색 화면 : mapkit을 사용하기로 . (https://daheenallwhite.github.io/ios/2019/08/07/MKLocalSearchCompleter/)
 
 
-## `GET /price/simple`
+## `GET /price/range/location={location}`
+
 숙소찾기 내 가격범위 : GET API
 해당 지역의 숙소들의 가격을 가져오는 API
-
+## body
 ### response
 `return Array<Int>`
 ```txt
