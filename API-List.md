@@ -33,7 +33,7 @@ struct NearDestination {
 검색 화면 : mapkit을 사용하기로 . (https://daheenallwhite.github.io/ios/2019/08/07/MKLocalSearchCompleter/)
 
 
-## `GET /charge/simple`
+## `GET /price/simple`
 숙소찾기 내 가격범위 : GET API
 해당 지역의 숙소들의 가격을 가져오는 API
 
@@ -44,6 +44,7 @@ struct NearDestination {
 ```
 
 ## `POST /search`
+_GET에 Body를 추가 할 수 있는지, Backend에서 결정해서 다시 회의._
 검색 요청 : POST API
 
 ### body  
@@ -51,10 +52,11 @@ struct NearDestination {
 {
  let location
  let period
- let chargeRange
+ let priceRange
  let personnel
 }
 ```
+
 ### response 
 ``` text
 [
@@ -71,17 +73,18 @@ struct NearDestination {
 ``` swift
 
 struct roomInfo {
+ let roomid : Int
  let image : [String]
- let grade : Float
+ let grade : Float // 실수형
  let howManyReviewer : Int
  let location : String
  let roomName
- let chargePerDay
- let totalCharge // iOS가 계산.
+ let pricePerDay
+ let totalPrice // iOS가 계산.
  let roomType :String // "레지던스 전체", "아파트 전체", "게스트용 별채 전체" "초소형 주택" "개인실"
  let host: HOST 
- let roomConfiguration: String
- let Description
+ let roomConfiguration: String // "최대인원 3명∙원룸∙침대 1개∙욕실 1개"
+ let description
 }
 
 struct Host{
@@ -91,8 +94,9 @@ struct Host{
 
 ```
 
-## `GET /room
+## `GET /rooms/{roomid}`
 숙소 상세 : GET API
+
 ### response 
 ``` text
 [
@@ -107,36 +111,51 @@ struct Host{
 ]
 ```
 
-## `GET /reservation`
+## `GET /book/popup`
 최종 결제 팝업 : GET API
+### reqeust 가능한가?
+``` text
+{
+ // 일자, 인원, roomId
+}
+```
+### response
 {
  let dicountPerWeek
  let cleaningFee
  let serviceFee
  let tax
- let totalCharge
+ let totalPrice
 }
 
-## `POST /reservation`
+## `POST /book/{roomid}/{userid}`
 예약하기 : POST API 
 body : {
  let checkIn : String
  let checkOut : String
- let host: Host
- let roomType : String
  let personnel : Personnel // "게스트 3명"
- let totalCharge : Int
+ let totalPrice : Int
 }
 
-## `GET /reservation`
+## `GET /book/{userId}`
 예약 정보 보기 
 ``` text
-{
- let id :[Int]
-}
+[
+   {
+    "roomId":,
+    "bookId":,
+    "roomName":,
+    "image":[],
+    "checkIn" :,
+    "checkOut" :,
+    "location":
+   },
+   ...
+]
 ```
 
-## `GET reservation/{id}` 
+## `GET book/{bookId}` 
+예약 목록 -> 상세페이지
 ### response 
 {
  let checkIn : String
@@ -144,7 +163,7 @@ body : {
  let host: Host
  let roomType : String
  let personnel : Personnel // "게스트 3명"
- let totalCharge : Int
+ let totalPrice : Int
 }
 
 ``` swift
@@ -154,16 +173,21 @@ struct Personnel {
 }
 ```
 
-## `POST /reservation/{id}`
-예약 취소 : POST API
+## `DELETE /book/{bookid}/{userid}`
+예약 취소 : DELETE API
 
-## `GET /wishlist`
+## `GET /wishlist/{userid}`
 위시리스트 : GET API
 ``` text
-{
- roomInfo 
-}
+[
+   {
+      roomInfo 
+   }
+]
 ```
 
-## `POST /wishlist/{roomid}`
-POST API : 숙소를 위시리스트로 지정 혹은 해제
+## `POST /wishlist/{roomid}/{userid}`
+POST API : 숙소를 위시리스트로 지정
+
+## `DELETE /wishlist/{roomid}/{userid}`
+DELETE API : 숙소를 위시리스트로 삭제
