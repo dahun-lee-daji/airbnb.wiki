@@ -34,7 +34,7 @@ struct NearDestination {
 
 
 ## `GET /price/range/location={location}`
-
+__location parameter 붙이는 형식이 맞는지 확인__
 숙소찾기 내 가격범위 : GET API
 해당 지역의 숙소들의 가격을 가져오는 API
 ## body
@@ -45,14 +45,15 @@ struct NearDestination {
 ```
 
 ## `POST /search`
-_GET에 Body를 추가 할 수 있는지, Backend에서 결정해서 다시 회의._
+__GET에 Body를 추가 할 수 있는지, Backend에서 결정해서 다시 회의.__
 검색 요청 : POST API
 
 ### body  
 ``` swift
 {
  let location
- let period
+ let checkIn
+ let checkOut
  let priceRange
  let personnel
 }
