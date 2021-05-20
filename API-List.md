@@ -100,6 +100,7 @@ struct Host{
 
 ```
 ## `GET /rooms/{roomId}/price`
+### form-data 가능일지 
 최종 결제 팝업 : GET API
 ``` text
 {
