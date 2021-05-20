@@ -168,7 +168,7 @@ struct Personnel {
 }
 ```
 
-## `DELETE /bookings/{bookid}/{userid}`
+## `DELETE /bookings/{bookingid}/{userid}`
 예약 취소 : DELETE API
 
 ## `GET /wishlist/{userid}`
