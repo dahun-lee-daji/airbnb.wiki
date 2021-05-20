@@ -192,7 +192,7 @@ POST API : 숙소를 위시리스트로 지정
  "roomId" : 
 }
 ```
-## `DELETE /wishlist/{roomid}/{userid}`
+## `DELETE /wishlist/{userid}`
 ### request
 DELETE API : 숙소를 위시리스트로 삭제
 ```
