@@ -33,8 +33,7 @@ struct NearDestination {
 검색 화면 : mapkit을 사용하기로 . (https://daheenallwhite.github.io/ios/2019/08/07/MKLocalSearchCompleter/)
 
 
-# `GET /search/{location}`
-__location parameter 붙이는 형식이 맞는지 확인__
+# `GET /search/price/{location}`
 숙소찾기 내 가격범위 : GET API
 해당 지역의 숙소들의 가격을 가져오는 API
 ## body
@@ -97,11 +96,10 @@ struct Host{
 }
 
 ```
-## `GET /book/popup`
+## `GET /rooms/{roomId}/price`
 최종 결제 팝업 : GET API
 ``` text
 {
- "roomId" :, 
  "checkIn" : ,
  "checkOut" : ,
  "personnel: {
@@ -122,7 +120,7 @@ struct Host{
 }
 ```
 
-# `POST /book/{userid}`
+# `POST /bookings/{userid}`
 예약하기 : POST API 
 ```
 body : {
@@ -134,13 +132,12 @@ body : {
 }
 ```
 
-## `GET /book/{userId}`
+## `GET /bookings/{bookingId}/{userId}`
 예약 정보 보기 
 ``` text
 [
    {
     "roomId":,
-    "bookId":,
     "roomName":,
     "image":[],
     "checkIn" :,
@@ -151,7 +148,7 @@ body : {
 ]
 ```
 
-## `GET book/{bookId}` 
+## `GET bookings/{bookId}/detail` 
 예약 목록 -> 상세페이지
 ### response 
 ```
@@ -171,7 +168,7 @@ struct Personnel {
 }
 ```
 
-## `DELETE /book/{bookid}/{userid}`
+## `DELETE /bookings/{bookid}/{userid}`
 예약 취소 : DELETE API
 
 ## `GET /wishlist/{userid}`
