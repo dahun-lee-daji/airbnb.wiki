@@ -72,7 +72,7 @@ struct NearDestination {
 ```
 
 
-## `GET /rooms/{roomid}`
+## `GET /rooms/{roomId}`
 숙소 상세 : GET API
 
 ### response 
@@ -124,7 +124,7 @@ struct Host{
 }
 ```
 
-## `POST /bookings/{userid}`
+## `POST /bookings/{userId}`
 예약하기 : POST API 
 ```
 body : {
@@ -172,10 +172,10 @@ struct Personnel {
 }
 ```
 
-## `DELETE /bookings/{bookingid}/{userid}`
+## `DELETE /bookings/{bookingId}/{userId}`
 예약 취소 : DELETE API
 
-## `GET /wishlist/{userid}`
+## `GET /wishlist/{userId}`
 위시리스트 : GET API
 ``` text
 [
@@ -185,7 +185,7 @@ struct Personnel {
 ]
 ```
 
-## `POST /wishlist/{userid}`
+## `POST /wishlist/{userId}`
 ### request
 POST API : 숙소를 위시리스트로 지정
 ```
@@ -193,7 +193,7 @@ POST API : 숙소를 위시리스트로 지정
  "roomId" : 
 }
 ```
-## `DELETE /wishlist/{userid}`
+## `DELETE /wishlist/{userId}`
 ### request
 DELETE API : 숙소를 위시리스트로 삭제
 ```
