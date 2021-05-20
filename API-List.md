@@ -141,6 +141,7 @@ body : {
 ``` text
 [
    {
+    "bookingId":,
     "roomId":,
     "roomName":,
     "image":[],
@@ -151,8 +152,7 @@ body : {
    ...
 ]
 ```
-
-## `GET bookings/{bookingId}/detail` 
+## `GET bookings/{bookingId}/{userId}`
 예약 목록 -> 상세페이지
 ### response 
 ```
