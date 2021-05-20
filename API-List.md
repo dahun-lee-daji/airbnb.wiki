@@ -44,10 +44,7 @@ __location parameter 붙이는 형식이 맞는지 확인__
  [Int]
 ```
 
-## `POST /search`
-__GET에 Body를 추가 할 수 있는지, Backend에서 결정해서 다시 회의.__
-검색 요청 : POST API
-
+# `GET /search`
 ### body  
 ``` swift
 {
@@ -72,6 +69,11 @@ __GET에 Body를 추가 할 수 있는지, Backend에서 결정해서 다시 회
   }
 ]
 ```
+
+## `GET /rooms/{roomid}`
+숙소 상세 : GET API
+
+### response 
 ``` swift
 
 struct roomInfo {
@@ -95,33 +97,22 @@ struct Host{
 }
 
 ```
-
-## `GET /rooms/{roomid}`
-숙소 상세 : GET API
-
-### response 
-``` text
-[
-  {
-   "image" : [
-                   "asdfasdf",
-                   ...
-                 ],
-   "grade " : 0.00
-   ...
-  }
-]
-```
-
 ## `GET /book/popup`
 최종 결제 팝업 : GET API
-### reqeust 가능한가?
 ``` text
 {
- // 일자, 인원, roomId
+ "roomId" :, 
+ "checkIn" : ,
+ "checkOut" : ,
+ "personnel: {
+     "guest" :,
+     "infants":
+  }
 }
 ```
+
 ### response
+```
 {
  let dicountPerWeek
  let cleaningFee
@@ -129,15 +120,19 @@ struct Host{
  let tax
  let totalPrice
 }
+```
 
-## `POST /book/{roomid}/{userid}`
+# `POST /book/{userid}`
 예약하기 : POST API 
+```
 body : {
+ let roomId: Int,
  let checkIn : String
  let checkOut : String
  let personnel : Personnel // "게스트 3명"
  let totalPrice : Int
 }
+```
 
 ## `GET /book/{userId}`
 예약 정보 보기 
@@ -159,6 +154,7 @@ body : {
 ## `GET book/{bookId}` 
 예약 목록 -> 상세페이지
 ### response 
+```
 {
  let checkIn : String
  let checkOut : String
@@ -167,7 +163,7 @@ body : {
  let personnel : Personnel // "게스트 3명"
  let totalPrice : Int
 }
-
+```
 ``` swift
 struct Personnel {
  let guest : Int
@@ -188,8 +184,19 @@ struct Personnel {
 ]
 ```
 
-## `POST /wishlist/{roomid}/{userid}`
+# `POST /wishlist/{userid}`
+### request
 POST API : 숙소를 위시리스트로 지정
-
+```
+{
+ "roomId" : 
+}
+```
 ## `DELETE /wishlist/{roomid}/{userid}`
+### request
 DELETE API : 숙소를 위시리스트로 삭제
+```
+{
+  "roomId" : 
+}
+```
