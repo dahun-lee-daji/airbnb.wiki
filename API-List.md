@@ -55,19 +55,21 @@ struct NearDestination {
 }
 ```
 
-### response 
+### response
 ``` text
 [
   {
-   "image" : [
-                   "asdfasdf",
-                   ...
-                 ],
-   "grade " : 0.00
-   ...
+   "image" : ,
+   "grade" : ,
+   "reviewer" : ,
+   "roomName" : ,
+   "pricePerDay" : ,
+   "totalPrice" : ,
   }
+  ...
 ]
 ```
+
 
 ## `GET /rooms/{roomid}`
 숙소 상세 : GET API
