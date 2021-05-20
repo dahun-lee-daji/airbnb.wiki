@@ -44,6 +44,7 @@ struct NearDestination {
 ```
 
 ## `GET /search`
+### form-data 가능일지 
 ### body  
 ``` swift
 {
