@@ -150,7 +150,7 @@ body : {
 ]
 ```
 
-## `GET bookings/{bookId}/detail` 
+## `GET bookings/{bookingId}/detail` 
 예약 목록 -> 상세페이지
 ### response 
 ```
