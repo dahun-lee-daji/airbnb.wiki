@@ -136,7 +136,7 @@ body : {
 }
 ```
 
-## `GET /bookings/{bookingId}/{userId}`
+## `GET /bookings/{userId}`
 예약 정보 보기 
 ``` text
 [
