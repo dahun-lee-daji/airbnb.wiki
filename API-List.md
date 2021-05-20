@@ -105,7 +105,7 @@ struct Host{
  "checkIn" : ,
  "checkOut" : ,
  "personnel: {
-     "guest" :,
+     "guests" :,
      "infants":
   }
 }
