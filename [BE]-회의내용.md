@@ -1,8 +1,18 @@
 # 회의내용 
 -[05/28]
-  -
+  - search를 room URL에 녹이기 
+    - GET http://{{url}}/search/price/seoul 
+      -> 
+      GET http://{{url}}/rooms/price?location="seoul" (request Param 변경 가능하실지) 
 
-- 선 트리[05/27 회의] 후 iOS 랑 상의할 내용 
+    - GET http://{{url}}/search?location="seoul"&checkIn=2020-05-20&checkOut=2020-05-30&minPrice=1000&maxPrice=10000000&guest=1
+      -> 
+      GET http://{{url}}/rooms?location="seoul"&checkIn=2020-05-20&checkOut=2020-05-30&minPrice=1000&maxPrice=10000000&guest=1
+  - wishlist 요청을 파라미터로 변경하기 
+    -  POST http://{{url}}/wishlist/1 ->  http://{{url}}/wishlist/1?rooomId=1;
+    -  DELETE http://{{url}}/wishlist/1 ->  http://{{url}}/wishlist/1?rooomId
+
+ - 선 트리[05/27 회의] 후 iOS 랑 상의할 내용 
   - Main 응답시에 NearDestination은 원래 사용자 위치기반으로 가까운 여행지를 보여줘야 하지만 우선 데이터를 하드코딩함 
   - 현재 데이터 시간을 Time 으로 지정해둬 00:00:30 이런식으로 가는데 괜찮을지, 30분으로 보내드릴지 
 
