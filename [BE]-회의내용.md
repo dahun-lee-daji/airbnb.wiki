@@ -11,8 +11,8 @@
          -> url path에 search를 rooms로 변경
     ```
 
-```
-  - wishlist 요청을 파라미터로 변경하기 
+    ```
+    - wishlist 요청을 파라미터로 변경하기 
       -  POST http://{{url}}/wishlist/1
       -> POST http://{{url}}/wishlist/1?rooomId=1
          -> wishlist/{userId}/{roomId}의 구조에서 roomId를 param으로 변경 
@@ -20,11 +20,16 @@
       -  DELETE http://{{url}}/wishlist/1
       -> DELETE http://{{url}}/wishlist/1?rooomId
          -> wishlist/{userId}/{roomId}의 구조에서 roomId를 param으로 변경 
-```
+     ```
 
- - 선 트리[05/27 회의] 후 iOS 랑 상의할 내용 
-  - Main 응답시에 NearDestination은 원래 사용자 위치기반으로 가까운 여행지를 보여줘야 하지만 우선 데이터를 하드코딩함 
-  - 현재 데이터 시간을 Time 으로 지정해둬 00:00:30 이런식으로 가는데 괜찮을지, 30분으로 보내드릴지 
+
+    ```
+    -  트리[05/27 회의] [05/28 회의] iOS
+      - Main 응답시에 NearDestination은 원래 사용자 위치기반으로 가까운 여행지를 보여줘야 하지만 우선 데이터를 하드코딩함 (이미 협의되었던 내용)
+      - 현재 데이터 시간을 Time 으로 지정해둬 00:00:30 이런식으로 가는데 괜찮을지, 30분으로 보내드릴지 
+        -> 30분, 1시간 형태로 String으로 값 자체를 전달하기로 협의 
+    ```
+
 
 - 주말동안 확인해야하는 내용
   - Jdbc templete 학습
